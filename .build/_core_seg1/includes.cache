@@ -1,0 +1,175 @@
+[
+  {
+    "added_include_path": "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\cores\\esp32"
+  },
+  {
+    "added_include_path": "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\variants\\esp32"
+  },
+  {
+    "compile": {
+      "source_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1\\sketch\\seven_segment_test_tm1637.ino.cpp.merged",
+      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1\\sketch\\seven_segment_test_tm1637.ino.cpp.merged.libsdetect.d"
+    },
+    "compile_task": {
+      "args": [
+        "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp-x32\\2302/bin/xtensa-esp32-elf-g++",
+        "-DSEG_DISPLAY_TYPE=1",
+        "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=240000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_ESP32_DEV",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"ESP32_DEV\"",
+        "-DARDUINO_VARIANT=\"esp32\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"windows\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:esp32\"",
+        "-DESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_RUNNING_CORE=1",
+        "-DARDUINO_EVENT_RUNNING_CORE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=0",
+        "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/defines",
+        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\seven_segment_test_tm1637",
+        "-iprefix",
+        "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/include/",
+        "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/includes",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/qio_qspi/include",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\cores\\esp32",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\variants\\esp32",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1/build_opt.h",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1/file_opts",
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1\\sketch\\seven_segment_test_tm1637.ino.cpp.merged",
+        "-o",
+        "nul",
+        "-MMD",
+        "-MF",
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1\\sketch\\seven_segment_test_tm1637.ino.cpp.merged.libsdetect.d"
+      ]
+    }
+  },
+  {
+    "missing_include_h": "SPI.h"
+  },
+  {
+    "added_include_path": "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\SPI\\src"
+  },
+  {
+    "compile": {
+      "source_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1\\sketch\\seven_segment_test_tm1637.ino.cpp.merged",
+      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1\\sketch\\seven_segment_test_tm1637.ino.cpp.merged.libsdetect.d"
+    },
+    "compile_task": {
+      "args": [
+        "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp-x32\\2302/bin/xtensa-esp32-elf-g++",
+        "-DSEG_DISPLAY_TYPE=1",
+        "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=240000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_ESP32_DEV",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"ESP32_DEV\"",
+        "-DARDUINO_VARIANT=\"esp32\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"windows\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:esp32\"",
+        "-DESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_RUNNING_CORE=1",
+        "-DARDUINO_EVENT_RUNNING_CORE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=0",
+        "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/defines",
+        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\seven_segment_test_tm1637",
+        "-iprefix",
+        "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/include/",
+        "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/includes",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/qio_qspi/include",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\cores\\esp32",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\variants\\esp32",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\SPI\\src",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1/build_opt.h",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1/file_opts",
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1\\sketch\\seven_segment_test_tm1637.ino.cpp.merged",
+        "-o",
+        "nul",
+        "-MMD",
+        "-MF",
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1\\sketch\\seven_segment_test_tm1637.ino.cpp.merged.libsdetect.d"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
+      "source_path": "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\SPI\\src\\SPI.cpp",
+      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1\\libraries\\SPI\\SPI.cpp.libsdetect.d"
+    },
+    "compile_task": {
+      "args": [
+        "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp-x32\\2302/bin/xtensa-esp32-elf-g++",
+        "-DSEG_DISPLAY_TYPE=1",
+        "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=240000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_ESP32_DEV",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"ESP32_DEV\"",
+        "-DARDUINO_VARIANT=\"esp32\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"windows\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:esp32\"",
+        "-DESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_RUNNING_CORE=1",
+        "-DARDUINO_EVENT_RUNNING_CORE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=0",
+        "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/defines",
+        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\seven_segment_test_tm1637",
+        "-iprefix",
+        "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/include/",
+        "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/includes",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/qio_qspi/include",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\cores\\esp32",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\variants\\esp32",
+        "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\SPI\\src",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1/build_opt.h",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1/file_opts",
+        "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\SPI\\src\\SPI.cpp",
+        "-o",
+        "nul",
+        "-MMD",
+        "-MF",
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_seg1\\libraries\\SPI\\SPI.cpp.libsdetect.d"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  }
+]

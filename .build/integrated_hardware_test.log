@@ -1,0 +1,12 @@
+In file included from C:\Users\sajed\Desktop\ALL PROJECTS\PROJECTS\smart-wearable-posture-corrector\.build\integrated_hardware_test\integrated_hardware_test.ino:1:
+c:\users\sajed\desktop\all projects\projects\smart-wearable-posture-corrector\src\esp\tests\07_integrated_hardware\integrated_hardware_test.ino: In function 'void setup()':
+c:\users\sajed\desktop\all projects\projects\smart-wearable-posture-corrector\src\esp\tests\07_integrated_hardware\integrated_hardware_test.ino:239:21: error: 'POSTURE_MIN_DOMINANT_AXIS_DEG' was not declared in this scope
+  239 |                     POSTURE_MIN_DOMINANT_AXIS_DEG);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[92mUsed library[0m [92mVersion[0m [90mPath[0m
+[93mWire[0m         3.0.5   [90mC:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\libraries\Wire[0m
+
+[92mUsed platform[0m [92mVersion[0m [90mPath[0m
+[93mesp32:esp32[0m   3.0.5   [90mC:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5[0m
+Error during build: exit status 1
