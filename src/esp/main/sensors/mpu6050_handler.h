@@ -107,6 +107,9 @@ class Mpu6050Handler {
    */
   bool calibrateAccelerometerLevel(uint16_t samples = 400, uint16_t delayMs = 3);
 
+  /** Restores a previously stored gyroscope zero-rate bias. */
+  void setGyroBias(float xDps, float yDps, float zDps);
+
   /** Resets all bias values to zero. */
   void clearBias();
 

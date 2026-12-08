@@ -113,9 +113,9 @@ Divider current: 21.0 uA at 4.2 V
 ...
 TEST 04 RESULT: first reading below must be within 0.1 V of a multimeter.
   time     raw   pin_mV   battery   %   status
-[  1000] raw=1302 pin=1051 mV  -> 4.102 V   97%  OK
-[  2000] raw=1301 pin=1050 mV  -> 4.098 V   96%  OK
-[ 12000] raw=1104 pin= 891 mV  -> 3.478 V   12%  LOW - charge soon
+[  1000] raw=2544 pin=2051 mV  -> 4.102 V   97%  OK
+[  2000] raw=2542 pin=2049 mV  -> 4.098 V   96%  OK
+[ 12000] raw=2158 pin=1739 mV  -> 3.478 V   12%  LOW - charge soon
 !!! LOW BATTERY WARNING: 3.478 V (12%) - 1 warning(s) so far
 ```
 

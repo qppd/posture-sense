@@ -357,6 +357,13 @@ bool Mpu6050Handler::calibrateAccelerometerLevel(uint16_t samples, uint16_t dela
   return fabsf(residualPitch) < 15.0f;
 }
 
+void Mpu6050Handler::setGyroBias(float xDps, float yDps, float zDps) {
+  _bias.gyroX = xDps;
+  _bias.gyroY = yDps;
+  _bias.gyroZ = zDps;
+  _bias.valid = true;
+}
+
 void Mpu6050Handler::clearBias() {
   _bias = {0, 0, 0, 0, 0, 0, false};
 }

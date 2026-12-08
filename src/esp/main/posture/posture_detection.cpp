@@ -6,7 +6,7 @@
 PostureDetector::PostureDetector()
     : _enterThreshold(POSTURE_ENTER_THRESHOLD_DEG),
       _exitThreshold(POSTURE_EXIT_THRESHOLD_DEG),
-      _minDominantAxis(5.0f),
+      _minDominantAxis(POSTURE_MIN_DOMINANT_AXIS_DEG),
       _persistenceMs(POSTURE_PERSISTENCE_MS),
       _cooldownMs(POSTURE_COOLDOWN_MS),
       _baseline{0.0f, 0.0f, false, 0},

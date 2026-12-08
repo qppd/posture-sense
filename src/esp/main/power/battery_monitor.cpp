@@ -61,9 +61,9 @@ bool BatteryMonitor::sampleNow(uint32_t nowMs) {
 
   _reading.percent = powerVoltsToPercent(_reading.volts);
 
-  if (_reading.volts <= BATTERY_SHUTDOWN_V) {
-    _reading.status = BATTERY_STATUS_CRITICAL;
-  } else if (_reading.volts <= BATTERY_CRITICAL_V) {
+  // BATTERY_SHUTDOWN_V is the lower end of the same critical band; both values
+  // are reported as CRITICAL, the application decides when to advise charging.
+  if (_reading.volts <= BATTERY_CRITICAL_V) {
     _reading.status = BATTERY_STATUS_CRITICAL;
   } else if (_reading.volts <= BATTERY_LOW_WARNING_V) {
     _reading.status = BATTERY_STATUS_LOW;

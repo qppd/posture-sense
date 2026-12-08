@@ -148,7 +148,7 @@ void VibrationHandler::playPulses(uint8_t pulses, uint8_t intensityPercent) {
   _steps = pulseBuffer;
   _stepCount = count;
   _stepIndex = 0;
-  _pattern = VIBRATION_PATTERN_DOUBLE;
+  _pattern = VIBRATION_PATTERN_PULSE_TRAIN;
   _phaseOn = true;
   _phaseStartedMs = millis();
   _activeSinceMs = _phaseStartedMs;

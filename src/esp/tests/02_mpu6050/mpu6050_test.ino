@@ -182,8 +182,9 @@ Angles convertFrame(const RawFrame& frame) {
 
   const bool allZero = (frame.accel[0] == 0 && frame.accel[1] == 0 && frame.accel[2] == 0 &&
                         frame.gyro[0] == 0 && frame.gyro[1] == 0 && frame.gyro[2] == 0);
-  const bool saturated = (abs(frame.accel[0]) >= 32760) || (abs(frame.accel[1]) >= 32760) ||
-                         (abs(frame.accel[2]) >= 32760);
+  const bool saturated = (frame.accel[0] <= -32760) || (frame.accel[0] >= 32760) ||
+                         (frame.accel[1] <= -32760) || (frame.accel[1] >= 32760) ||
+                         (frame.accel[2] <= -32760) || (frame.accel[2] >= 32760);
   angles.valid = frame.ok && !allZero && !saturated &&
                  angles.magnitude > 0.30f && angles.magnitude < 2.20f;
   return angles;
@@ -286,7 +287,7 @@ void captureNeutral(uint16_t samples) {
   g_neutralRoll = (float)meanRoll;
   g_neutralValid = true;
   Serial.println(F("Neutral posture stored for this session (not persisted)."));
-  Serial.println(F("This is the reference both test 07 and the main firmware use."));
+  Serial.println(F("Test 07 and the main firmware capture their own baseline."));
 }
 
 void clearNeutral() {

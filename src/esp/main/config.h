@@ -50,19 +50,12 @@
 // Battery: below this level haptic alerts are disabled to protect the cell and
 // keep enough energy for a graceful shutdown message.
 #define APP_HAPTICS_DISABLE_BELOW_PCT 5
-// Continue running (with alerts disabled) below the critical threshold, but
-// announce shutdown advice on serial and the display.
-#define APP_SHUTDOWN_ADVISORY_V      BATTERY_SHUTDOWN_V
 
 // ------------------------------------------------------- serial diagnostics --
 #define APP_ENABLE_SERIAL_COMMANDS   1
 // Rotating diagnostics line cadence when no posture report is being printed.
 #define APP_DIAGNOSTIC_INTERVAL_MS   5000
 
-// ------------------------------------------------------ posture behaviour ---
-// Additional confirmation: a second, tighter threshold on the dominant axis.
-// This prevents "mostly sideways lean" from being classified as a forward
-// slouch when the deviation magnitude is made up of a small error on both axes.
-#define POSTURE_MIN_DOMINANT_AXIS_DEG  5.0f
+// Posture thresholds shared with the bench tests live in ../common/config.h.
 
 #endif  // MAIN_CONFIG_H

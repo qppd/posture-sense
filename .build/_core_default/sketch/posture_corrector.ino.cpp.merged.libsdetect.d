@@ -1,5 +1,5 @@
 posture_corrector.ino.cpp.o: \
- C:\Users\sajed\Desktop\ALL\ PROJECTS\PROJECTS\smart-wearable-posture-corrector\.build\_core_default\sketch\posture_corrector.ino.cpp.merged \
+ C:\Users\sajed\Desktop\ALL\ PROJECTS\PROJECTS\posture-sense\.build\_core_default\sketch\posture_corrector.ino.cpp.merged \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/Arduino.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/esp_arduino_version.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\tools\esp32-arduino-libs\idf-release_v5.1-33fbade6\esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h \
@@ -142,40 +142,40 @@ posture_corrector.ino.cpp.o: \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\tools\esp32-arduino-libs\idf-release_v5.1-33fbade6\esp32/include/esp_hw_support/include/hal/cpu_ll.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/io_pin_remap.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/Arduino.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\posture_corrector.ino \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\pin_config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\power_config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\pin_config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\serial_utils.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\sensors/mpu6050_handler.cpp \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\sensors/mpu6050_handler.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\posture_corrector.ino \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\pin_config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\power_config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\pin_config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\serial_utils.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\sensors/mpu6050_handler.cpp \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\sensors/mpu6050_handler.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\libraries\Wire\src/Wire.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/esp32-hal.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/esp32-hal-log.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/HardwareI2C.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\pin_config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\actuators/vibration_handler.cpp \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\actuators/vibration_handler.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\pin_config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\power/battery_monitor.cpp \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\power/battery_monitor.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\power_config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\controls/power_button.cpp \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\controls/power_button.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\pin_config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\posture/posture_detection.cpp \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\posture/posture_detection.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\sensors\mpu6050_handler.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\utils/calibration.cpp \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\utils/calibration.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\pin_config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\actuators/vibration_handler.cpp \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\actuators/vibration_handler.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\pin_config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\power/battery_monitor.cpp \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\power/battery_monitor.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\power_config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\controls/power_button.cpp \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\controls/power_button.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\pin_config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\posture/posture_detection.cpp \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\posture/posture_detection.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\sensors\mpu6050_handler.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\utils/calibration.cpp \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\utils/calibration.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\libraries\Preferences\src/Preferences.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\sensors\mpu6050_handler.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\main\posture\posture_detection.h
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\sensors\mpu6050_handler.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\main\posture\posture_detection.h

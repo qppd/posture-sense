@@ -111,9 +111,4 @@ static inline void logError(const char* fmt, ...) {
   Serial.printf("[%8lu] ERROR  %s\n", (unsigned long)millis(), body);
 }
 
-/** Serialise a float without printf's float support assumptions. */
-static inline void serialPrintFixed(float value, uint8_t decimals) {
-  Serial.print(value, decimals);
-}
-
 #endif  // ESP_COMMON_SERIAL_UTILS_H

@@ -59,8 +59,6 @@ void printBoardReport() {
   Serial.printf("Heap total     : %lu bytes\n", (unsigned long)ESP.getHeapSize());
   Serial.printf("Heap free      : %lu bytes\n", (unsigned long)ESP.getFreeHeap());
 
-  // Chip revision matters for the MPU6050 I2C stability workarounds and for the
-  // ADC calibration curve used by test 04.
   Serial.printf("Chip model     : %s rev %u, %u core(s)\n", ESP.getChipModel(),
                 (unsigned)ESP.getChipRevision(), (unsigned)ESP.getChipCores());
 
@@ -143,6 +141,10 @@ void loop() {
     switch (c) {
       case 's': printBoardReport(); break;
       case 'b':
+        if (PIN_STATUS_LED == PIN_NONE) {
+          Serial.println(F("No status LED configured (PIN_STATUS_LED = PIN_NONE)."));
+          break;
+        }
         for (uint8_t i = 0; i < 5; i++) {
           digitalWrite(PIN_STATUS_LED, HIGH);
           delay(120);

@@ -1,0 +1,14 @@
+# Arduino CLI build output (wrappers, objects, binaries, logs)
+.build/
+
+# Legacy root-level build log
+build_all.log
+
+# Local editor / OS metadata
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+desktop.ini
+.DS_Store

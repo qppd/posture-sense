@@ -64,7 +64,7 @@ PowerButtonEvent PowerButton::update(uint32_t nowMs) {
       _pressed = false;
       _lastEventMs = nowMs;
 
-      // A release after a consumed long press is not reported again.
+      // A long press is reported while held; its release is not a short press.
       if (_longPressConsumed) return POWER_BUTTON_EVENT_RELEASED;
       if (held >= BUTTON_SHORT_PRESS_MIN_MS) return POWER_BUTTON_EVENT_SHORT_PRESS;
       return POWER_BUTTON_EVENT_RELEASED;

@@ -14,11 +14,11 @@ void setMessage(char* message, size_t messageLen, const char* text) {
 }
 }  // namespace
 
-CalibrationStore::CalibrationStore() : _ready(false), _nameSpace("posture") {}
+CalibrationStore::CalibrationStore() : _ready(false) {}
 
 bool CalibrationStore::begin(const char* nameSpace) {
-  _nameSpace = (nameSpace != nullptr) ? nameSpace : "posture";
-  _ready = _prefs.begin(_nameSpace, false);
+  const char* ns = (nameSpace != nullptr) ? nameSpace : "posture";
+  _ready = _prefs.begin(ns, false);
   return _ready;
 }
 
@@ -81,13 +81,13 @@ CalibrationOutcome captureNeutralPosture(Mpu6050Handler& imu, PostureBaseline& o
   }
 
   const uint32_t startedMs = millis();
-  uint16_t collected = 0;
-  uint16_t validSamples = 0;
+  uint16_t attempts = 0;
+  uint16_t accepted = 0;
   double sumPitch = 0.0, sumRoll = 0.0;
   double sumPitchSq = 0.0, sumRollSq = 0.0;
   double sumGyroAbs = 0.0;
 
-  while (collected < samples) {
+  while (attempts < samples) {
     if (millis() - startedMs > timeoutMs) {
       setMessage(message, messageLen, "timeout - sensor did not deliver data");
       return CALIBRATION_ERR_TIMEOUT;
@@ -95,29 +95,29 @@ CalibrationOutcome captureNeutralPosture(Mpu6050Handler& imu, PostureBaseline& o
 
     if (imu.update()) {
       const ImuSample& sample = imu.sample();
-      collected++;
-      validSamples++;
+      accepted++;
       sumPitch += sample.pitch;
       sumRoll += sample.roll;
       sumPitchSq += (double)sample.pitch * sample.pitch;
       sumRollSq += (double)sample.roll * sample.roll;
       sumGyroAbs += fabsf(sample.gyroX) + fabsf(sample.gyroY) + fabsf(sample.gyroZ);
     }
+    attempts++;
     delay(intervalMs);
   }
 
-  if (validSamples < (uint16_t)(samples * POSTURE_CALIBRATION_MIN_VALID_RATIO)) {
+  if (accepted < (uint16_t)(samples * POSTURE_CALIBRATION_MIN_VALID_RATIO)) {
     setMessage(message, messageLen, "too many invalid samples - check the IMU wiring");
     return CALIBRATION_ERR_SENSOR_INVALID;
   }
 
-  const double meanPitch = sumPitch / validSamples;
-  const double meanRoll = sumRoll / validSamples;
-  const double varPitch = (sumPitchSq / validSamples) - (meanPitch * meanPitch);
-  const double varRoll = (sumRollSq / validSamples) - (meanRoll * meanRoll);
+  const double meanPitch = sumPitch / accepted;
+  const double meanRoll = sumRoll / accepted;
+  const double varPitch = (sumPitchSq / accepted) - (meanPitch * meanPitch);
+  const double varRoll = (sumRollSq / accepted) - (meanRoll * meanRoll);
   const double stdPitch = sqrt(varPitch > 0.0 ? varPitch : 0.0);
   const double stdRoll = sqrt(varRoll > 0.0 ? varRoll : 0.0);
-  const double gyroMeanAbs = sumGyroAbs / (validSamples * 3.0);
+  const double gyroMeanAbs = sumGyroAbs / (accepted * 3.0);
 
   if (max(stdPitch, stdRoll) > POSTURE_CALIBRATION_MAX_TILT_STDDEV_DEG ||
       gyroMeanAbs > POSTURE_CALIBRATION_MAX_GYRO_DPS) {
@@ -163,14 +163,20 @@ bool applyCalibrationRecord(const StoredCalibration& record, Mpu6050Handler& imu
   if (record.magic != kCalibrationMagic) return false;
   if (record.version != kCalibrationVersion) return false;
 
-  // Re-apply the gyro bias through a level-appropriate path: the handler has no
-  // public bias setter for stored values, so the bias is re-established by a
-  // short still-period calibration. On a wearable the device is at rest when
-  // the user turns it on, so this is the most reliable option.
+  // Start from the stored bias so a boot-time calibration failure cannot leave
+  // the gyro uncorrected. Plausibility limits reject corrupt or stale records.
+  const bool storedBiasPlausible =
+      isfinite(record.gyroBiasX) && isfinite(record.gyroBiasY) && isfinite(record.gyroBiasZ) &&
+      fabsf(record.gyroBiasX) < 20.0f && fabsf(record.gyroBiasY) < 20.0f &&
+      fabsf(record.gyroBiasZ) < 20.0f;
+  if (storedBiasPlausible) {
+    imu.setGyroBias(record.gyroBiasX, record.gyroBiasY, record.gyroBiasZ);
+  }
+
+  // Refresh the bias while the device is at rest. If this run fails (the user
+  // was moving at boot) the stored value above remains in effect.
   if (!imu.calibrateGyroscope(120, 2)) {
-    // A failed bias run only degrades diagnostics (the gyro is not integrated),
-    // so the baseline is still worth applying.
-    Serial.println(F("[CAL] gyro bias refresh failed - continuing without it"));
+    Serial.println(F("[CAL] gyro bias refresh failed - using the stored bias"));
   }
 
   detector.setBaseline(record.baselinePitch, record.baselineRoll, nowMs);

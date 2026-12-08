@@ -1,4 +1,4 @@
-# Smart Wearable Posture Corrector — ESP32 firmware
+# Posture Sense — ESP32 firmware
 
 Modular Arduino-for-ESP32 firmware for a wearable posture corrector: MPU6050
 orientation monitoring, calibration-based slouch detection, haptic feedback,
@@ -367,7 +367,7 @@ the strength of a successful compile.
 
 ## 10. Specifications that must be confirmed (not assumed)
 
-The prompt requires asking rather than inventing. These are still open:
+These hardware questions are still open:
 
 | Item | Why it matters | What is needed |
 |---|---|---|

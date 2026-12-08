@@ -3,7 +3,7 @@
 
 /**
  * ============================================================================
- *  Smart Wearable Posture Corrector - shared firmware configuration
+ *  Posture Sense - shared firmware configuration
  * ----------------------------------------------------------------------------
  *  Every value in this file is a *tunable*: no sketch should hardcode a baud
  *  rate, threshold or interval. Test sketches and the main firmware both
@@ -18,7 +18,7 @@
  */
 
 // ---------------------------------------------------------------- identity --
-#define FW_PROJECT_NAME   "Smart Wearable Posture Corrector"
+#define FW_PROJECT_NAME   "Posture Sense"
 #define FW_VERSION        "1.0.0"
 #define FW_BUILD_DATE     __DATE__
 #define FW_BUILD_TIME     __TIME__
@@ -45,6 +45,10 @@
 #define POSTURE_PERSISTENCE_MS           2500   // must persist this long
 #define POSTURE_COOLDOWN_MS              8000   // no new alert within this window
 #define POSTURE_SAMPLE_ALPHA              0.25f  // accelerometer low-pass (0..1)
+// A slouch candidate must also exceed this value on at least one axis. Without
+// it, two small deviations on both axes could sum past the enter threshold and
+// produce a false alert for a mostly sideways lean.
+#define POSTURE_MIN_DOMINANT_AXIS_DEG     5.0f
 
 // Neutral posture capture.
 #define POSTURE_CALIBRATION_SAMPLES        120

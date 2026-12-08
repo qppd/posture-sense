@@ -7,8 +7,8 @@
   },
   {
     "compile": {
-      "source_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
-      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
+      "source_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
+      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
     },
     "compile_task": {
       "args": [
@@ -38,21 +38,21 @@
         "-DARDUINO_EVENT_RUNNING_CORE=1",
         "-DARDUINO_USB_CDC_ON_BOOT=0",
         "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/defines",
-        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\posture_corrector",
+        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\posture_corrector",
         "-iprefix",
         "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/include/",
         "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/includes",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/qio_qspi/include",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\cores\\esp32",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\variants\\esp32",
-        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default/build_opt.h",
-        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default/file_opts",
-        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default/build_opt.h",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default/file_opts",
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
         "-o",
         "nul",
         "-MMD",
         "-MF",
-        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
       ]
     }
   },
@@ -64,8 +64,8 @@
   },
   {
     "compile": {
-      "source_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
-      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
+      "source_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
+      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
     },
     "compile_task": {
       "args": [
@@ -95,7 +95,7 @@
         "-DARDUINO_EVENT_RUNNING_CORE=1",
         "-DARDUINO_USB_CDC_ON_BOOT=0",
         "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/defines",
-        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\posture_corrector",
+        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\posture_corrector",
         "-iprefix",
         "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/include/",
         "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/includes",
@@ -103,14 +103,14 @@
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\cores\\esp32",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\variants\\esp32",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Wire\\src",
-        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default/build_opt.h",
-        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default/file_opts",
-        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default/build_opt.h",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default/file_opts",
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
         "-o",
         "nul",
         "-MMD",
         "-MF",
-        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
       ]
     }
   },
@@ -122,8 +122,8 @@
   },
   {
     "compile": {
-      "source_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
-      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
+      "source_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
+      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
     },
     "compile_task": {
       "args": [
@@ -153,7 +153,7 @@
         "-DARDUINO_EVENT_RUNNING_CORE=1",
         "-DARDUINO_USB_CDC_ON_BOOT=0",
         "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/defines",
-        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\posture_corrector",
+        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\posture_corrector",
         "-iprefix",
         "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/include/",
         "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/includes",
@@ -162,14 +162,14 @@
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\variants\\esp32",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Wire\\src",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Preferences\\src",
-        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default/build_opt.h",
-        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default/file_opts",
-        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default/build_opt.h",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default/file_opts",
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged",
         "-o",
         "nul",
         "-MMD",
         "-MF",
-        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\sketch\\posture_corrector.ino.cpp.merged.libsdetect.d"
       ]
     }
   },
@@ -179,7 +179,7 @@
   {
     "compile": {
       "source_path": "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Wire\\src\\Wire.cpp",
-      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\libraries\\Wire\\Wire.cpp.libsdetect.d"
+      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\libraries\\Wire\\Wire.cpp.libsdetect.d"
     },
     "compile_task": {
       "args": [
@@ -209,7 +209,7 @@
         "-DARDUINO_EVENT_RUNNING_CORE=1",
         "-DARDUINO_USB_CDC_ON_BOOT=0",
         "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/defines",
-        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\posture_corrector",
+        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\posture_corrector",
         "-iprefix",
         "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/include/",
         "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/includes",
@@ -218,14 +218,14 @@
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\variants\\esp32",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Wire\\src",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Preferences\\src",
-        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default/build_opt.h",
-        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default/file_opts",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default/build_opt.h",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default/file_opts",
         "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Wire\\src\\Wire.cpp",
         "-o",
         "nul",
         "-MMD",
         "-MF",
-        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\libraries\\Wire\\Wire.cpp.libsdetect.d"
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\libraries\\Wire\\Wire.cpp.libsdetect.d"
       ]
     }
   },
@@ -235,7 +235,7 @@
   {
     "compile": {
       "source_path": "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Preferences\\src\\Preferences.cpp",
-      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\libraries\\Preferences\\Preferences.cpp.libsdetect.d"
+      "depfile_path": "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\libraries\\Preferences\\Preferences.cpp.libsdetect.d"
     },
     "compile_task": {
       "args": [
@@ -265,7 +265,7 @@
         "-DARDUINO_EVENT_RUNNING_CORE=1",
         "-DARDUINO_USB_CDC_ON_BOOT=0",
         "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/defines",
-        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\posture_corrector",
+        "-IC:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\posture_corrector",
         "-iprefix",
         "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/include/",
         "@C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp32-arduino-libs\\idf-release_v5.1-33fbade6\\esp32/flags/includes",
@@ -274,14 +274,14 @@
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\variants\\esp32",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Wire\\src",
         "-IC:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Preferences\\src",
-        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default/build_opt.h",
-        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default/file_opts",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default/build_opt.h",
+        "@C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default/file_opts",
         "C:\\Users\\sajed\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.0.5\\libraries\\Preferences\\src\\Preferences.cpp",
         "-o",
         "nul",
         "-MMD",
         "-MF",
-        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\smart-wearable-posture-corrector\\.build\\_core_default\\libraries\\Preferences\\Preferences.cpp.libsdetect.d"
+        "C:\\Users\\sajed\\Desktop\\ALL PROJECTS\\PROJECTS\\posture-sense\\.build\\_core_default\\libraries\\Preferences\\Preferences.cpp.libsdetect.d"
       ]
     }
   },

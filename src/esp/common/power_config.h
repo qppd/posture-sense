@@ -48,7 +48,6 @@
 // ------------------------------------------------------------ ADC sampling --
 #define POWER_ADC_SAMPLES           16       // averaged per measurement
 #define POWER_ADC_SAMPLE_DELAY_US   300      // lets the ADC input settle
-#define POWER_ADC_OVERSAMPLE_SHIFT  2        // extra 16x oversampling (0 = off)
 
 // Trimpot for the real-world mismatch between the theoretical ratio, the
 // resistor tolerance and the ADC's residual error. Measure with a multimeter
@@ -116,8 +115,8 @@ static inline uint16_t powerReadAdcRaw() {
 
 /** Battery terminal voltage in volts, divider ratio and trim applied. */
 static inline float powerReadBatteryVolts() {
-  const float pinVolts = (powerReadAdcMilliVolts() / 1000.0f) * POWER_DIVIDER_RATIO;
-  return pinVolts * POWER_ADC_CALIBRATION_FACTOR;
+  const float batteryVolts = (powerReadAdcMilliVolts() / 1000.0f) * POWER_DIVIDER_RATIO;
+  return batteryVolts * POWER_ADC_CALIBRATION_FACTOR;
 }
 
 /** Linear interpolation over kBatteryDischargeCurve, clamped to 0..100. */

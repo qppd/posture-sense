@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  Smart Wearable Posture Corrector - main firmware
+ *  Posture Sense - main firmware
  * ----------------------------------------------------------------------------
  *  Board   : ESP32 DevKit (ESP32-WROOM-32), Arduino ESP32 core 2.0.x / 3.x
  *  Serial  : 115200 baud
@@ -17,7 +17,7 @@
  *      i  IMU self test            b  battery detail
  *      m  haptic test              d  7-segment display test
  *      x  erase stored calibration
- *      l  long-press simulator (logical power off/on is on the button)
+ *      l  print the GPIO assignment
  * ============================================================================
  */
 
@@ -352,6 +352,7 @@ void handleSerialCommands() {
       case 'b': printBatteryDetail(); break;
       case 'm': haptics.play(VIBRATION_PATTERN_DOUBLE, 100); Serial.println(F("Haptic test fired.")); break;
       case 'd':
+        battery.sampleNow(millis());
         displayShowVoltage(battery.voltage(), false);
         Serial.printf("Display test: showing %.2f V\n", battery.voltage());
         break;
@@ -463,7 +464,10 @@ void serviceImu(uint32_t nowMs) {
 }
 
 void serviceBattery(uint32_t nowMs) {
-  if (!battery.update(nowMs)) return;
+  // update() returns false on a scheduled no-op and on a fault; a fault must
+  // still reach the status handler below.
+  const bool sampled = battery.update(nowMs);
+  if (!sampled && !battery.isFault()) return;
 
   if (battery.statusChanged()) {
     switch (battery.status()) {

@@ -70,7 +70,6 @@ class CalibrationStore {
   static uint32_t computeChecksum(const StoredCalibration& record);
   Preferences _prefs;
   bool _ready;
-  const char* _nameSpace;
 };
 
 /**

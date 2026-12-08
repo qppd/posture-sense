@@ -1,4 +1,4 @@
-C:\Users\sajed\Desktop\ALL\ PROJECTS\PROJECTS\smart-wearable-posture-corrector\.build\_core_default\core\HardwareSerial.cpp.o: \
+C:\Users\sajed\Desktop\ALL\ PROJECTS\PROJECTS\posture-sense\.build\_core_default\core\HardwareSerial.cpp.o: \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32\HardwareSerial.cpp \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\variants\esp32/pins_arduino.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32\io_pin_remap.h \

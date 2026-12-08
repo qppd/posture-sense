@@ -31,6 +31,12 @@ BUILD_ROOT="$PROJECT_ROOT/.build"
 FQBN="${FQBN:-esp32:esp32:esp32}"
 ARDUINO_CLI="${ARDUINO_CLI:-arduino-cli}"
 
+if ! command -v "$ARDUINO_CLI" >/dev/null 2>&1; then
+  echo "error: '$ARDUINO_CLI' not found in PATH" >&2
+  echo "       install arduino-cli and the esp32 core, or set ARDUINO_CLI=..." >&2
+  exit 2
+fi
+
 if [ "${CLEAN:-0}" = "1" ]; then
   echo "CLEAN=1 -> removing $BUILD_ROOT"
   rm -rf "$BUILD_ROOT"

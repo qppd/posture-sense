@@ -1,4 +1,4 @@
-C:\Users\sajed\Desktop\ALL\ PROJECTS\PROJECTS\smart-wearable-posture-corrector\.build\_core_default\core\wiring_pulse.c.o: \
+C:\Users\sajed\Desktop\ALL\ PROJECTS\PROJECTS\posture-sense\.build\_core_default\core\wiring_pulse.c.o: \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32\wiring_pulse.c \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32\wiring_private.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32\Arduino.h \

@@ -253,7 +253,6 @@ void setup() {
   Serial.printf("Battery monitor : %.2f V (%u%%) %s\n", battery.voltage(),
                 (unsigned)battery.percent(), battery.statusText());
 
-  pinMode(PIN_POWER_BUTTON, INPUT_PULLUP);
   button.begin();
   Serial.printf("Power button    : pin %d %s\n", PIN_POWER_BUTTON,
                 button.isPressed() ? "PRESSED at boot (check wiring)" : "idle");

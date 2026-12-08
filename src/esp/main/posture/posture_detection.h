@@ -84,7 +84,7 @@ class PostureDetector {
                  float exitThresholdDeg = POSTURE_EXIT_THRESHOLD_DEG,
                  uint16_t persistenceMs = POSTURE_PERSISTENCE_MS,
                  uint16_t cooldownMs = POSTURE_COOLDOWN_MS,
-                 float minDominantAxisDeg = 5.0f);
+                 float minDominantAxisDeg = POSTURE_MIN_DOMINANT_AXIS_DEG);
 
   /** Stores the neutral reference captured during user calibration. */
   void setBaseline(float pitchDeg, float rollDeg, uint32_t nowMs);

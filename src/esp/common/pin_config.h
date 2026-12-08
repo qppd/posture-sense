@@ -63,22 +63,23 @@
 #define PIN_STATUS_LED         2
 
 // ============================================================================
-//  7-segment display - THREE MUTUALLY EXCLUSIVE OPTIONS
-//  Only one option is compiled at a time (see SEGMENT_DISPLAY_TYPE in
-//  main/config.h). The pins below therefore may overlap between options;
-//  they are never active together. All of them avoid the always-on pins above.
+//  7-segment display - MUTUALLY EXCLUSIVE OPTIONS
+//  Option A is a self-contained voltage meter and uses no GPIO. Options B-D are
+//  driven by the firmware and only one is compiled at a time (see
+//  SEGMENT_DISPLAY_TYPE in main/config.h). The pins below may overlap between
+//  options because they are never active together.
 // ============================================================================
 
-// ---- Option A: TM1637 4-digit module (2-wire, has its own driver chip) ------
+// ---- Option B: TM1637 4-digit module (2-wire, has its own driver chip) ------
 #define PIN_TM1637_CLK         18
 #define PIN_TM1637_DIO         19
 
-// ---- Option B: MAX7219 / MAX7221 driver (SPI, 3-wire, up to 8 digits) ------
+// ---- Option C: MAX7219 / MAX7221 driver (SPI, 3-wire, up to 8 digits) ------
 #define PIN_MAX7219_DIN        23
 #define PIN_MAX7219_CLK        18
 #define PIN_MAX7219_CS          5
 
-// ---- Option C: bare 7-segment display driven directly by the ESP32 --------
+// ---- Option D: bare 7-segment display driven directly by the ESP32 --------
 // Segments a..g (+ decimal point) through 220 ohm resistors; the common pin of
 // each digit is switched by a transistor (2N3904 common cathode / 2N3906 common
 // anode). A bare display CANNOT be wired straight to 12 GPIOs and left on: the

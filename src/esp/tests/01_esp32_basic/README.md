@@ -81,7 +81,7 @@ two ways:
 
 ```
 ======================================================
-  Smart Wearable Posture Corrector
+  Posture Sense
   Firmware : 1.0.0
   Sketch   : 01_esp32_basic
   Built    : ...

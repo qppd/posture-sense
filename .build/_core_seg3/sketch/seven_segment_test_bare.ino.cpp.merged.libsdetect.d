@@ -1,5 +1,5 @@
 seven_segment_test_bare.ino.cpp.o: \
- C:\Users\sajed\Desktop\ALL\ PROJECTS\PROJECTS\smart-wearable-posture-corrector\.build\_core_seg3\sketch\seven_segment_test_bare.ino.cpp.merged \
+ C:\Users\sajed\Desktop\ALL\ PROJECTS\PROJECTS\posture-sense\.build\_core_seg3\sketch\seven_segment_test_bare.ino.cpp.merged \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/Arduino.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/esp_arduino_version.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\tools\esp32-arduino-libs\idf-release_v5.1-33fbade6\esp32/include/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h \
@@ -142,12 +142,12 @@ seven_segment_test_bare.ino.cpp.o: \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\tools\esp32-arduino-libs\idf-release_v5.1-33fbade6\esp32/include/esp_hw_support/include/hal/cpu_ll.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/io_pin_remap.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/Arduino.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\tests\05_seven_segment\seven_segment_test.ino \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\tests\05_seven_segment\seven_segment_test.ino \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\libraries\SPI\src/SPI.h \
  C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/esp32-hal-spi.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\pin_config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\power_config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\pin_config.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\serial_utils.h \
- c:\users\sajed\desktop\all\ projects\projects\smart-wearable-posture-corrector\src\esp\common\config.h
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\pin_config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\power_config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\pin_config.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\serial_utils.h \
+ c:\users\sajed\desktop\all\ projects\projects\posture-sense\src\esp\common\config.h
