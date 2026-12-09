@@ -106,6 +106,10 @@ These are the checks that matter for the assembled device.
 4. A 2 s long press must enter logical power-off: no sensing, display or alerts.
    A second long press must resume.
 5. Confirm that logical power-off does not disconnect the cell.
+6. On a calibrated device, a double long press (hold 2 s, release, press again
+   within ~1 s) must run the neutral capture and store a new baseline. The
+   capture must be ignored while logically powered off.
+7. A single long press must still toggle power, about 0.9 s after release.
 
 ### Display (if fitted)
 
@@ -134,7 +138,7 @@ Local-network checks with the real device (not performed here):
 4. `GET /api/reading` must expose `posture.label` and `severity`; confirm that
    leaning forward labels `leaning_forward` and holding it labels
    `slouching_forward`.
-5. **Calibrate** must take about 5.5 s, return a baseline, and the next reading
+5. **Calibrate** must take about 4.5 s, return a baseline, and the next reading
    must classify as `upright`.
 6. Erase must return the device to `uncalibrated`/`NEEDS_CALIBRATION`.
 7. Confirm the API still answers while logical power is off (long press).

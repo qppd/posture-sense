@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Added
+
+- Double long press on the power button starts the neutral-posture calibration,
+  so a worn device can be calibrated without serial or the app. The single
+  long-press power toggle is deferred by `BUTTON_DOUBLE_LONG_PRESS_GAP_MS`
+  (900 ms) after release so the second press can cancel it.
+
+### Changed
+
+- The dashboard replaces the live view with a "Calibration required" card while
+  the device reports no baseline, and the app switches to the Calibrate tab
+  once per uncalibrated episode.
+- Calibration timing text now matches the firmware constants: 3 s settle plus
+  120 samples at 10 ms, about 4.5 s in total.
+
 ## [1.0.0] — 2026-12-09
 
 Initial maintained baseline after a repository-wide audit and cleanup.

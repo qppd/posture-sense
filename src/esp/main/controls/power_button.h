@@ -29,6 +29,16 @@
  *      sleep for "off" (~10-20 uA with the boost converter disabled via its
  *      EN pin). This is what most wearables do.
  *  In all cases the button must not interrupt the TP4056 charging path.
+ *
+ *  GESTURES:
+ *    short press            -> SHORT_PRESS
+ *    hold >= 2 s            -> LONG_PRESS (fired once, while still held)
+ *    long press, release,
+ *    press again within
+ *    BUTTON_DOUBLE_LONG_PRESS_GAP_MS -> DOUBLE_LONG_PRESS (calibration)
+ *  The double gesture is recognised on the second press-down, so the caller can
+ *  safely defer the single-long-press action by the same gap and cancel it when
+ *  DOUBLE_LONG_PRESS arrives.
  * ============================================================================
  */
 
@@ -36,6 +46,7 @@ enum PowerButtonEvent : uint8_t {
   POWER_BUTTON_EVENT_NONE = 0,
   POWER_BUTTON_EVENT_SHORT_PRESS,
   POWER_BUTTON_EVENT_LONG_PRESS,
+  POWER_BUTTON_EVENT_DOUBLE_LONG_PRESS,
   POWER_BUTTON_EVENT_RELEASED
 };
 
@@ -66,9 +77,12 @@ class PowerButton {
   bool _lastRawPressed;
   bool _pressed;
   bool _longPressConsumed;
+  bool _awaitingSecondPress;
+  bool _doublePressActive;
   uint16_t _pressCount;
   uint32_t _lastRawChangeMs;
   uint32_t _pressStartedMs;
+  uint32_t _longPressReleasedMs;
   uint32_t _lastEventMs;
 };
 

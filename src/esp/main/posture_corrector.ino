@@ -178,6 +178,9 @@ static bool g_hapticsEnabled = true;
 static bool g_lastLowBatteryState = false;
 static uint32_t g_lastImuSampleMs = 0;
 static uint32_t g_lastButtonScanMs = 0;
+static bool g_powerTogglePending = false;
+static bool g_powerToggleArmed = false;
+static uint32_t g_powerToggleDeadlineMs = 0;
 static uint32_t g_lastReportMs = 0;
 static uint32_t g_lastDisplayMs = 0;
 static uint32_t g_lastLedMs = 0;
@@ -211,6 +214,7 @@ void printHelp() {
   Serial.println(F("  x  erase stored calibration   l  list GPIO assignment"));
   Serial.println(F("  w  Wi-Fi / app API status"));
   Serial.println(F("Long press the power button to switch the device logic off/on."));
+  Serial.println(F("Double long press (hold 2 s, release, press again within 1 s) = calibrate."));
 }
 
 void printGpioAssignment() {
@@ -457,28 +461,56 @@ void handleSerialCommands() {
 #endif
 }
 
+/** Applies a logical power state change. The cell stays connected either way. */
+void setLogicalPower(bool on) {
+  g_logicalPower = on;
+  if (!on) {
+    haptics.stop();
+    displayClear();
+    if (PIN_STATUS_LED != PIN_NONE) digitalWrite(PIN_STATUS_LED, LOW);
+    g_state = DEVICE_STATE_POWERED_OFF;
+    Serial.println(F("[PWR] Logical power OFF (battery still connected)."));
+    Serial.println(F("[PWR] Long press again to resume."));
+  } else {
+    g_state = posture.baseline().valid ? DEVICE_STATE_RUNNING : DEVICE_STATE_NEEDS_CALIBRATION;
+    Serial.println(F("[PWR] Logical power ON."));
+    haptics.play(VIBRATION_PATTERN_SINGLE, 70);
+  }
+}
+
 void handleButton(uint32_t nowMs) {
   if (nowMs - g_lastButtonScanMs < BUTTON_SCAN_INTERVAL_MS) return;
   g_lastButtonScanMs = nowMs;
 
+  // A single long press toggles power only after the double-press window has
+  // passed, so a second press can turn it into a calibration instead.
+  if (g_powerTogglePending && g_powerToggleArmed && nowMs >= g_powerToggleDeadlineMs) {
+    g_powerTogglePending = false;
+    g_powerToggleArmed = false;
+    setLogicalPower(!g_logicalPower);
+  }
+
   const PowerButtonEvent event = powerButton.update(nowMs);
   switch (event) {
+    case POWER_BUTTON_EVENT_DOUBLE_LONG_PRESS:
+      g_powerTogglePending = false;
+      g_powerToggleArmed = false;
+      if (!g_logicalPower) {
+        Serial.println(F("[PWR] Calibration ignored while logically powered off."));
+        haptics.play(VIBRATION_PATTERN_TRIPLE, 70);
+        break;
+      }
+      Serial.println(F("[PWR] Double long press - neutral posture calibration."));
+      runNeutralCalibration();  // blocking by design (~4.5 s)
+      g_lastReportMs = millis();
+      break;
+
     case POWER_BUTTON_EVENT_LONG_PRESS:
       // Logical power only: the cell stays connected (see README, "real power
       // switching"), so the device must keep the serial port alive.
-      g_logicalPower = !g_logicalPower;
-      if (!g_logicalPower) {
-        haptics.stop();
-        displayClear();
-        if (PIN_STATUS_LED != PIN_NONE) digitalWrite(PIN_STATUS_LED, LOW);
-        g_state = DEVICE_STATE_POWERED_OFF;
-        Serial.println(F("[PWR] Logical power OFF (battery still connected)."));
-        Serial.println(F("[PWR] Long press again to resume."));
-      } else {
-        g_state = posture.baseline().valid ? DEVICE_STATE_RUNNING : DEVICE_STATE_NEEDS_CALIBRATION;
-        Serial.println(F("[PWR] Logical power ON."));
-        haptics.play(VIBRATION_PATTERN_SINGLE, 70);
-      }
+      g_powerTogglePending = true;
+      g_powerToggleArmed = false;
+      Serial.println(F("[PWR] Long press - release and press again within 1 s to calibrate."));
       break;
 
     case POWER_BUTTON_EVENT_SHORT_PRESS:
@@ -501,6 +533,10 @@ void handleButton(uint32_t nowMs) {
     case POWER_BUTTON_EVENT_RELEASED:
       Serial.printf("[PWR] Released after %lu ms\n",
                     (unsigned long)powerButton.heldMillis(nowMs));
+      if (g_powerTogglePending) {
+        g_powerToggleArmed = true;
+        g_powerToggleDeadlineMs = nowMs + BUTTON_DOUBLE_LONG_PRESS_GAP_MS;
+      }
       break;
 
     default:
@@ -718,7 +754,7 @@ void setup() {
     Serial.println(F("=== CALIBRATION REQUIRED ==="));
     Serial.println(F("1. Fit the device: upper back, between the shoulder blades."));
     Serial.println(F("2. Sit or stand upright in your reference posture."));
-    Serial.println(F("3. Send 'c' over serial, or long-press the button twice (see help)."));
+    Serial.println(F("3. Send 'c' over serial, or double long-press the button (see help)."));
     haptics.play(VIBRATION_PATTERN_DOUBLE, 70);
   } else if (g_state == DEVICE_STATE_RUNNING) {
     haptics.play(VIBRATION_PATTERN_SINGLE, 80);

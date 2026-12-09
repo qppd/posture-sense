@@ -275,7 +275,9 @@ units â€” no source changes required.
 | `w` | Wi-Fi / app API status |
 
 Short press = posture feedback through the motor. Long press (2 s) = logical
-power off/on.
+power off/on. Double long press (hold 2 s, release, press again within
+`BUTTON_DOUBLE_LONG_PRESS_GAP_MS` = 900 ms) = capture the neutral posture,
+so the device can be calibrated while worn, without serial or the app.
 
 ### Companion app and Wi-Fi API
 
@@ -305,7 +307,8 @@ block discovery and HTTP. The API is plain HTTP and unauthenticated by design â€
 keep it on a trusted local network.
 
 Calibration runs the same blocking capture as serial `c` (3 s settle + 120
-samples), so the HTTP request takes about 5.5 s. The app uses a 30 s timeout.
+samples at 10 ms), so the HTTP request takes about 4.5 s. The app uses a 30 s
+timeout.
 
 ---
 

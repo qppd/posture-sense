@@ -108,8 +108,8 @@ The default HTTP port is `80`.
 }
 ```
 
-Calibration blocks for roughly 5.5 seconds (3-second settle + 120 samples), so
-the app uses a 30-second HTTP timeout.
+Calibration blocks for roughly 4.5 seconds (3-second settle + 120 samples at
+10 ms), so the app uses a 30-second HTTP timeout.
 
 ## Project layout
 
@@ -151,5 +151,5 @@ with client isolation.
 | Nothing found while scanning | Both devices must be on the same SSID; disable AP/client isolation; check the ESP32 serial log for the IP. |
 | `Cannot reach ...` | Wrong IP, device still booting, or the phone switched to mobile data. |
 | HTTP blocked on Android | The manifest enables cleartext HTTP; a release build must keep `android:usesCleartextTraffic="true"`. |
-| Calibration times out | Keep the phone near the router; the firmware blocks its loop for ~5.5 s during capture. |
+| Calibration times out | Keep the phone near the router; the firmware blocks its loop for ~4.5 s during capture. |
 | `uncalibrated` classification | Run **Calibrate** while wearing the device in the reference posture. |

@@ -70,6 +70,10 @@
 #define BUTTON_SHORT_PRESS_MIN_MS   50
 #define BUTTON_LONG_PRESS_MS        2000
 #define BUTTON_REPEAT_SUPPRESS_MS   250   // ignore re-triggers after a long press
+// A long press is held back by this window before it toggles logical power: a
+// second press inside the window is the "double long press" that starts the
+// neutral-posture calibration instead. See controls/power_button.h.
+#define BUTTON_DOUBLE_LONG_PRESS_GAP_MS  900
 
 // ------------------------------------------------------------- status LED ---
 #define STATUS_LED_ENABLED 1

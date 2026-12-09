@@ -8,9 +8,12 @@ PowerButton::PowerButton()
       _lastRawPressed(false),
       _pressed(false),
       _longPressConsumed(false),
+      _awaitingSecondPress(false),
+      _doublePressActive(false),
       _pressCount(0),
       _lastRawChangeMs(0),
       _pressStartedMs(0),
+      _longPressReleasedMs(0),
       _lastEventMs(0) {}
 
 void PowerButton::begin() {
@@ -49,23 +52,47 @@ PowerButtonEvent PowerButton::update(uint32_t nowMs) {
     _lastRawChangeMs = nowMs;
   }
 
+  // The window for the second press of a double long press has expired.
+  if (_awaitingSecondPress &&
+      (nowMs - _longPressReleasedMs) > BUTTON_DOUBLE_LONG_PRESS_GAP_MS) {
+    _awaitingSecondPress = false;
+  }
+
   // A transition is only accepted once the level has been stable long enough.
   if (raw != _stablePressed && (nowMs - _lastRawChangeMs) >= BUTTON_DEBOUNCE_MS) {
     _stablePressed = raw;
     _lastRawChangeMs = nowMs;
 
     if (raw) {
+      const bool doublePress = _awaitingSecondPress;
+      _awaitingSecondPress = false;
       _pressed = true;
       _pressStartedMs = nowMs;
-      _longPressConsumed = false;
+      // A double press must not also report a long press for this hold.
+      _longPressConsumed = doublePress;
+      _doublePressActive = doublePress;
       _pressCount++;
+      if (doublePress) {
+        _lastEventMs = nowMs;
+        return POWER_BUTTON_EVENT_DOUBLE_LONG_PRESS;
+      }
     } else {
       const uint32_t held = nowMs - _pressStartedMs;
       _pressed = false;
       _lastEventMs = nowMs;
 
+      if (_doublePressActive) {
+        // End of the second press: do not re-arm for a third one.
+        _doublePressActive = false;
+        return POWER_BUTTON_EVENT_RELEASED;
+      }
+
       // A long press is reported while held; its release is not a short press.
-      if (_longPressConsumed) return POWER_BUTTON_EVENT_RELEASED;
+      if (_longPressConsumed) {
+        _awaitingSecondPress = true;
+        _longPressReleasedMs = nowMs;
+        return POWER_BUTTON_EVENT_RELEASED;
+      }
       if (held >= BUTTON_SHORT_PRESS_MIN_MS) return POWER_BUTTON_EVENT_SHORT_PRESS;
       return POWER_BUTTON_EVENT_RELEASED;
     }
@@ -84,9 +111,10 @@ PowerButtonEvent PowerButton::update(uint32_t nowMs) {
 
 const char* PowerButton::eventName(PowerButtonEvent event) {
   switch (event) {
-    case POWER_BUTTON_EVENT_SHORT_PRESS: return "SHORT_PRESS";
-    case POWER_BUTTON_EVENT_LONG_PRESS:  return "LONG_PRESS";
-    case POWER_BUTTON_EVENT_RELEASED:    return "RELEASED";
-    default:                             return "NONE";
+    case POWER_BUTTON_EVENT_SHORT_PRESS:        return "SHORT_PRESS";
+    case POWER_BUTTON_EVENT_LONG_PRESS:         return "LONG_PRESS";
+    case POWER_BUTTON_EVENT_DOUBLE_LONG_PRESS:  return "DOUBLE_LONG_PRESS";
+    case POWER_BUTTON_EVENT_RELEASED:           return "RELEASED";
+    default:                                    return "NONE";
   }
 }

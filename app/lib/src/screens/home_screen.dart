@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../state/app_scope.dart';
+import '../state/app_state.dart';
 import '../widgets/app_widgets.dart';
 import 'calibration_page.dart';
 import 'dashboard_page.dart';
@@ -15,6 +16,33 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _index = 0;
+  AppState? _state;
+  bool _uncalibratedEpisode = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final state = AppScope.of(context);
+    if (identical(state, _state)) return;
+    _state?.removeListener(_handleStateChange);
+    _state = state..addListener(_handleStateChange);
+  }
+
+  /// Sends the user to the Calibrate tab once per uncalibrated episode: an
+  /// uncalibrated device cannot produce a meaningful classification.
+  void _handleStateChange() {
+    final uncalibrated = _state?.reading?.needsCalibration ?? false;
+    if (uncalibrated && !_uncalibratedEpisode && _index != 1) {
+      setState(() => _index = 1);
+    }
+    _uncalibratedEpisode = uncalibrated;
+  }
+
+  @override
+  void dispose() {
+    _state?.removeListener(_handleStateChange);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -57,7 +57,8 @@ run_build() {
   mkdir -p "$BUILD_ROOT/$name"
   {
     if [ -n "$define" ]; then
-      printf '#define %s\n' "$define"
+      # The caller passes NAME=VALUE; a #define needs a space, not an '='.
+      printf '#define %s %s\n' "${define%%=*}" "${define#*=}"
     fi
     printf '#include "../../%s"\n' "$ino_rel"
   } > "$BUILD_ROOT/$name/$name.ino"

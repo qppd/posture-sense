@@ -122,10 +122,14 @@ to 3.20 V (0 %).
 
 ### `PowerButton` (`main/controls`)
 
-Debounces GPIO27 and emits one event per call: `SHORT_PRESS`, `LONG_PRESS` or
-`RELEASED`. A long press fires once while the button is held; the following
-release does not produce a short press. The button cannot disconnect the
-battery; power-off is a logical state.
+Debounces GPIO27 and emits one event per call: `SHORT_PRESS`, `LONG_PRESS`,
+`DOUBLE_LONG_PRESS` or `RELEASED`. A long press fires once while the button is
+held; the following release does not produce a short press. If a new press
+starts within `BUTTON_DOUBLE_LONG_PRESS_GAP_MS` (900 ms) of that release, the
+pair is reported as `DOUBLE_LONG_PRESS` and the firmware starts the neutral
+capture instead of toggling power. The single-long-press power toggle is
+therefore deferred by that gap. The button cannot disconnect the battery;
+power-off is a logical state.
 
 ### `TelemetryServer` (`main/network`)
 
@@ -142,7 +146,8 @@ exactly as before. It provides:
 - a UDP beacon every two seconds on port `4210`, used by the app for discovery.
 
 The HTTP handlers execute in `loop()`. A calibration request blocks the loop for
-about 5.5 s by design; polling resumes afterwards. Plain HTTP is used because
+about 4.5 s by design (3 s settle + 120 samples at 10 ms); polling resumes
+afterwards. Plain HTTP is used because
 the device has no certificate infrastructure and the traffic never leaves the
 local network.
 
@@ -188,6 +193,8 @@ SELF_TEST -> RUNNING
   bus every 5 s.
 - A long press toggles `POWERED_OFF`. Sensing, display and alerts stop, but the
   MCU and serial console stay alive.
+- A double long press starts the neutral-posture calibration while powered on;
+  it is ignored while `POWERED_OFF`.
 
 ## Loop scheduling
 

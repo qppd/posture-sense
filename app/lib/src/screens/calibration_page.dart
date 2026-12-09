@@ -57,7 +57,8 @@ class CalibrationPage extends StatelessWidget {
                   state.busy
                       ? 'Capturing sensor readings. Stand still and look straight ahead.'
                       : 'The device waits 3 seconds, then captures 120 readings over about '
-                          '2.5 seconds. Keep still during the whole capture.',
+                          '1.2 seconds (about 4.5 seconds in total). '
+                          'Keep still during the whole capture.',
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.62), height: 1.45),
                 ),
                 const SizedBox(height: 16),

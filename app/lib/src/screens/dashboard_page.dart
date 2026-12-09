@@ -35,7 +35,12 @@ class DashboardPage extends StatelessWidget {
           LinkBanner(state: state, onRefresh: state.refresh),
           if (reading == null)
             _WaitingCard(state: state)
-          else ...[
+          else if (reading.needsCalibration) ...[
+            _CalibrationRequiredCard(
+              reading: reading,
+              onOpenCalibration: onOpenCalibration,
+            ),
+          ] else ...[
             ClassificationCard(reading: reading),
             const SizedBox(height: 14),
             _MetricGrid(reading: reading),
@@ -245,6 +250,82 @@ class _BaselineCard extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Shown instead of the live dashboard while the device has no baseline: the
+/// classification would be meaningless, so the only useful action is to
+/// calibrate.
+class _CalibrationRequiredCard extends StatelessWidget {
+  const _CalibrationRequiredCard({required this.reading, required this.onOpenCalibration});
+
+  final PostureReading reading;
+  final VoidCallback onOpenCalibration;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(22),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF58A6FF).withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(Icons.tune, color: Color(0xFF58A6FF), size: 28),
+                ),
+                const SizedBox(width: 14),
+                const Expanded(
+                  child: Text(
+                    'Calibration required',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Text(
+              'The device has no neutral posture yet, so leaning and slouch labels are unavailable. '
+              'Wear the sensor in your reference posture and capture a baseline before relying on '
+              'the dashboard.',
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.64), height: 1.45),
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: MetricTile(
+                    label: 'Pitch',
+                    value: reading.pitch.toStringAsFixed(1),
+                    unit: '°',
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: MetricTile(
+                    label: 'Roll',
+                    value: reading.roll.toStringAsFixed(1),
+                    unit: '°',
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: onOpenCalibration,
+              icon: const Icon(Icons.center_focus_strong),
+              label: const Text('Calibrate now'),
             ),
           ],
         ),
