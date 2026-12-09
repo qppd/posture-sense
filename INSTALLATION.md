@@ -141,10 +141,45 @@ folders; the build helper and the documented commands depend on them.
 
 The firmware does not require a special partition table.
 
+## Wi-Fi and companion app
+
+The app and the ESP32 join the same router/SSID; no internet access is used.
+Credentials are kept out of version control:
+
+```bash
+cp src/esp/common/network_secrets.example.h src/esp/common/network_secrets.h
+```
+
+Edit `network_secrets.h`:
+
+```cpp
+#define WIFI_SSID       "YOUR_ROUTER_SSID"
+#define WIFI_PASSWORD   "YOUR_ROUTER_PASSWORD"
+```
+
+Then rebuild and flash the production firmware. At boot the serial monitor
+prints the IP address and `http://<ip>/api/reading`; send `w` to print it again.
+Without credentials the network module stays idle and the device behaves as
+before.
+
+Build and run the Flutter app:
+
+```bash
+cd app
+flutter pub get
+flutter run
+```
+
+The app discovers the device with a UDP beacon on port `4210`, or accepts a
+manually entered IP. The phone must be on the same subnet. Disable AP/client
+isolation if the router provides it; guest networks often block local traffic.
+See [`app/README.md`](app/README.md).
+
 ## Configuration before flashing
 
 Check these headers before building a device:
 
+- `src/esp/common/network_secrets.h` — local Wi-Fi SSID/password (not tracked).
 - `src/esp/common/pin_config.h` — GPIO map; the compile-time checks reject
   collisions and illegal output pins.
 - `src/esp/common/power_config.h` — divider resistors, ADC calibration factor
@@ -169,6 +204,8 @@ printed by test 04.
 | Garbage serial output | wrong baud rate or a noisy supply; use 115200 and USB power |
 | Upload cannot connect | hold BOOT during connect; lower upload speed |
 | Build cache error mentioning `core.a` | run `CLEAN=1 bash src/esp/tools/build_all.sh` and retry |
+| App cannot find the device | same SSID, client isolation off, and the ESP32 serial log must show an IP |
+| App connects but times out | check the IP/port; Android release builds must allow cleartext HTTP (already configured) |
 | Board resets when the motor starts | check the flyback diode, gate pull-down and supply headroom |
 
 For hardware-specific failures, see the README in the relevant test folder and

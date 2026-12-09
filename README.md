@@ -37,6 +37,11 @@ be measured and verified on the bench before the device is worn.
   dedicated-meter variants are supported by the display test sketch.
 - Serial diagnostics and interactive commands at 115200 baud.
 - Compile-time GPIO conflict checks in `src/esp/common/pin_config.h`.
+- Wi-Fi JSON API for the Flutter companion app: live readings, per-reading
+  classification, calibration, calibration erase and haptic test.
+- Local-network discovery over UDP; no internet or cloud service is required.
+- Flutter app with live dashboard, classification history, calibration wizard
+  and connection settings (`app/`).
 
 ## Hardware summary
 
@@ -59,6 +64,7 @@ diagrams, pin constraints and safety notes are in
 
 ```
 posture-sense/
+├── app/                          Flutter companion app
 ├── README.md                     project overview (this file)
 ├── ARCHITECTURE.md               module responsibilities and data flow
 ├── INSTALLATION.md               toolchain, build and upload
@@ -105,6 +111,22 @@ requires the sketch folder name to match the `.ino` name. The build script
 creates a thin wrapper for each target under `.build/`; the original sketches
 are compiled unchanged. See `INSTALLATION.md` for details and IDE use.
 
+### Companion app
+
+The app needs the router credentials in
+`src/esp/common/network_secrets.h` (ignored by Git; copy the `.example` file).
+Flash the firmware, then run:
+
+```bash
+cd app
+flutter pub get
+flutter run
+```
+
+The ESP32 prints its IP address at boot; the app can also discover it over UDP.
+The phone and the device must be on the same router, but no internet connection
+is used. See [`app/README.md`](app/README.md).
+
 ## Configuration
 
 All tunables are headers under `src/esp/common/` and `src/esp/main/`:
@@ -135,6 +157,7 @@ The production firmware exposes these commands at 115200 baud:
 | `d` | 7-segment display test |
 | `x` | erase stored calibration |
 | `l` | print the GPIO assignment |
+| `w` | Wi-Fi / app API status |
 
 A short button press repeats the current posture evaluation through the motor.
 A 2 s long press toggles logical power. Logical power-off stops sensing, display
@@ -182,6 +205,7 @@ in `TESTING.md`.
 - [`INSTALLATION.md`](INSTALLATION.md) — toolchain, building, uploading.
 - [`DEVELOPMENT.md`](DEVELOPMENT.md) — source layout and extension rules.
 - [`TESTING.md`](TESTING.md) — build/test commands and validation status.
+- [`app/README.md`](app/README.md) — companion app, API and local-network setup.
 - [`src/esp/README.md`](src/esp/README.md) — hardware, wiring and safety.
 
 ## Safety

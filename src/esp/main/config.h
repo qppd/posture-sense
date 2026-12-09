@@ -16,6 +16,7 @@
 #include "../common/config.h"
 #include "../common/pin_config.h"
 #include "../common/power_config.h"
+#include "../common/network_config.h"
 #include "../common/serial_utils.h"
 
 // ------------------------------------------------------- display selection --

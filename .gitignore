@@ -4,6 +4,9 @@
 # Legacy root-level build log
 build_all.log
 
+# Local Wi-Fi credentials (copy network_secrets.example.h)
+src/esp/common/network_secrets.h
+
 # Local editor / OS metadata
 .vscode/
 .idea/

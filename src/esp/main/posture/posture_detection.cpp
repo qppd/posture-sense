@@ -195,3 +195,65 @@ const char* PostureDetector::eventName(PostureEvent event) {
     default:                             return "NONE";
   }
 }
+
+namespace {
+
+enum LeanDirection { LEAN_FORWARD, LEAN_BACKWARD, LEAN_LEFT, LEAN_RIGHT };
+
+LeanDirection leanDirection(float deviationPitch, float deviationRoll) {
+  if (fabsf(deviationPitch) >= fabsf(deviationRoll)) {
+    return deviationPitch >= 0.0f ? LEAN_FORWARD : LEAN_BACKWARD;
+  }
+  return deviationRoll >= 0.0f ? LEAN_LEFT : LEAN_RIGHT;
+}
+
+const char* warningLabel(LeanDirection direction) {
+  switch (direction) {
+    case LEAN_FORWARD:  return "leaning_forward";
+    case LEAN_BACKWARD: return "leaning_backward";
+    case LEAN_LEFT:     return "leaning_left";
+    case LEAN_RIGHT:    return "leaning_right";
+    default:            return "leaning";
+  }
+}
+
+const char* slouchLabel(LeanDirection direction) {
+  switch (direction) {
+    case LEAN_FORWARD:  return "slouching_forward";
+    case LEAN_BACKWARD: return "slouching_backward";
+    case LEAN_LEFT:     return "slouching_left";
+    case LEAN_RIGHT:    return "slouching_right";
+    default:            return "slouching";
+  }
+}
+
+}  // namespace
+
+PostureClassification classifyPosture(const PostureResult& result, bool baselineValid,
+                                      bool imuConnected, bool powered) {
+  if (!powered) {
+    return {"powered_off", "Device is in logical power-off.", 0};
+  }
+  if (!imuConnected) {
+    return {"sensor_fault", "The IMU is not responding; readings are invalid.", 3};
+  }
+  if (!baselineValid || result.state == POSTURE_STATE_UNKNOWN) {
+    return {"uncalibrated", "Capture a neutral posture before relying on the result.", 0};
+  }
+
+  const LeanDirection direction = leanDirection(result.deviationPitch, result.deviationRoll);
+  switch (result.state) {
+    case POSTURE_STATE_GOOD:
+      return {"upright", "Within the calibrated neutral zone.", 0};
+    case POSTURE_STATE_WARNING:
+      return {warningLabel(direction),
+              "Deviation is present but has not persisted long enough to alert.", 1};
+    case POSTURE_STATE_POOR:
+      return {slouchLabel(direction),
+              result.alertActive ? "Slouch confirmed; the haptic reminder is active."
+                                 : "Slouch confirmed; the alert is in cooldown.",
+              2};
+    default:
+      return {"uncalibrated", "Capture a neutral posture before relying on the result.", 0};
+  }
+}

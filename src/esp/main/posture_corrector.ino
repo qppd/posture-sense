@@ -29,6 +29,7 @@
 #include "controls/power_button.cpp"
 #include "posture/posture_detection.cpp"
 #include "utils/calibration.cpp"
+#include "network/telemetry_server.cpp"
 
 // ============================================================================
 //  7-segment battery display (optional)
@@ -169,6 +170,7 @@ BatteryMonitor battery;
 PowerButton powerButton;
 PostureDetector posture;
 CalibrationStore calibrationStore;
+TelemetryServer telemetry;
 
 static DeviceState g_state = DEVICE_STATE_SELF_TEST;
 static bool g_logicalPower = true;
@@ -182,6 +184,7 @@ static uint32_t g_lastLedMs = 0;
 static uint32_t g_lastImuRetryMs = 0;
 static uint32_t g_lastDiagnosticMs = 0;
 static uint32_t g_slouchAlerts = 0;
+static uint32_t g_readingSequence = 0;
 static bool g_ledState = false;
 
 // ============================================================================
@@ -206,6 +209,7 @@ void printHelp() {
   Serial.println(F("  i  IMU self test              b  battery detail"));
   Serial.println(F("  m  haptic test (double)       d  7-segment display test"));
   Serial.println(F("  x  erase stored calibration   l  list GPIO assignment"));
+  Serial.println(F("  w  Wi-Fi / app API status"));
   Serial.println(F("Long press the power button to switch the device logic off/on."));
 }
 
@@ -288,35 +292,35 @@ void runGyroBias() {
   }
 }
 
-void runNeutralCalibration() {
-  Serial.println();
-  Serial.println(F("=== NEUTRAL POSTURE CALIBRATION ==="));
-  Serial.println(F("Sit or stand in the posture you want the device to treat as correct."));
-  Serial.println(F("Keep still and look straight ahead. Capture starts in 3 seconds..."));
-
+/**
+ * Captures the neutral posture and stores it. Blocking by design: it is only
+ * called from an explicit user action (serial 'c' or the app's calibrate
+ * button) and the wearer must stand still while it runs.
+ */
+bool performNeutralCalibration(char* message, size_t messageLen) {
   if (!imu.isConnected()) {
-    Serial.println(F("Aborted: MPU6050 is not responding."));
+    snprintf(message, messageLen, "Aborted: MPU6050 is not responding.");
     haptics.play(VIBRATION_PATTERN_TRIPLE, 70);
-    return;
+    return false;
   }
 
   haptics.play(VIBRATION_PATTERN_SINGLE, 60);  // "get ready"
   delay(3000);
 
-  char message[96] = {0};
+  char detail[96] = {0};
   PostureBaseline captured = {};
   const CalibrationOutcome outcome =
       captureNeutralPosture(imu, captured, POSTURE_CALIBRATION_SAMPLES,
                             POSTURE_CALIBRATION_INTERVAL_MS,
-                            POSTURE_CALIBRATION_TIMEOUT_MS, message, sizeof(message));
+                            POSTURE_CALIBRATION_TIMEOUT_MS, detail, sizeof(detail));
 
   if (outcome != CALIBRATION_OK) {
-    Serial.printf("Calibration failed: %s (%s)\n", calibrationOutcomeName(outcome), message);
+    snprintf(message, messageLen, "%s (%s)", calibrationOutcomeName(outcome), detail);
     haptics.play(VIBRATION_PATTERN_TRIPLE, 80);
-    return;
+    return false;
   }
 
-  // The gyro bias is refreshed here as well: the user is guaranteed to be still.
+  // The user is guaranteed to be still, so refresh the gyro bias now too.
   imu.calibrateGyroscope(150, 3);
   posture.setBaseline(captured.pitch, captured.roll, millis());
 
@@ -325,11 +329,27 @@ void runNeutralCalibration() {
   const bool stored = calibrationStore.save(record);
 
   g_state = DEVICE_STATE_RUNNING;
-  Serial.printf("Baseline saved: pitch %.2f deg, roll %.2f deg (%s)\n",
-                captured.pitch, captured.roll,
-                stored ? "stored in NVS" : "NOT stored - NVS unavailable");
-  Serial.println(F("Now slouch deliberately to verify the haptic alert."));
+  snprintf(message, messageLen,
+           "Calibrated: pitch %.2f deg, roll %.2f deg (%s). "
+           "Slouch deliberately to verify the alert.",
+           captured.pitch, captured.roll,
+           stored ? "stored in NVS" : "NOT stored - NVS unavailable");
   haptics.play(VIBRATION_PATTERN_DOUBLE, 90);
+  return true;
+}
+
+void runNeutralCalibration() {
+  Serial.println();
+  Serial.println(F("=== NEUTRAL POSTURE CALIBRATION ==="));
+  Serial.println(F("Sit or stand in the posture you want the device to treat as correct."));
+  Serial.println(F("Keep still and look straight ahead. Capture starts in 3 seconds..."));
+
+  char message[160] = {0};
+  if (performNeutralCalibration(message, sizeof(message))) {
+    Serial.println(message);
+  } else {
+    Serial.printf("Calibration failed: %s\n", message);
+  }
 }
 
 void eraseCalibration() {
@@ -337,6 +357,75 @@ void eraseCalibration() {
   posture.clearBaseline();
   g_state = DEVICE_STATE_NEEDS_CALIBRATION;
   Serial.println(F("Stored calibration erased. Send 'c' to calibrate again."));
+}
+
+TelemetrySnapshot buildTelemetry() {
+  TelemetrySnapshot value = {};
+  const PostureResult& result = posture.result();
+  const PostureClassification classification =
+      classifyPosture(result, posture.baseline().valid, imu.isConnected(), g_logicalPower);
+
+  value.sequence = g_readingSequence;
+  value.uptimeMs = millis();
+  value.powered = g_logicalPower;
+  value.imuConnected = imu.isConnected();
+  value.calibrated = posture.baseline().valid;
+  value.deviceState = deviceStateName(g_state);
+  value.postureState = PostureDetector::stateName(result.state);
+  value.postureLabel = classification.label;
+  value.postureDetail = classification.detail;
+  value.severity = classification.severity;
+  value.pitch = result.pitch;
+  value.roll = result.roll;
+  value.deviationPitch = result.deviationPitch;
+  value.deviationRoll = result.deviationRoll;
+  value.deviation = result.deviationMagnitude;
+  value.badDurationMs = result.badDurationMs;
+  value.inCooldown = result.inCooldown;
+  value.alerts = g_slouchAlerts;
+  value.batteryVolts = battery.voltage();
+  value.batteryPercent = battery.percent();
+  value.batteryStatus = battery.statusText();
+  value.batteryLow = battery.isLow();
+  value.batteryCritical = battery.isCritical();
+  value.hapticsEnabled = g_hapticsEnabled;
+  value.baselinePitch = posture.baseline().pitch;
+  value.baselineRoll = posture.baseline().roll;
+  value.imuErrors = imu.errorCount();
+  return value;
+}
+
+bool calibrateFromApp(char* message, size_t messageLen) {
+  return performNeutralCalibration(message, messageLen);
+}
+
+bool eraseCalibrationFromApp(char* message, size_t messageLen) {
+  eraseCalibration();
+  snprintf(message, messageLen, "Stored calibration erased. Calibrate before use.");
+  return true;
+}
+
+void testHapticsFromApp() {
+  haptics.play(VIBRATION_PATTERN_DOUBLE, 100);
+}
+
+void printNetworkStatus() {
+  Serial.println();
+  Serial.println(F("-- network / app API --"));
+  if (!telemetry.enabled()) {
+    Serial.println(F("Wi-Fi        : disabled (no credentials configured)"));
+    Serial.println(F("Configure    : common/network_secrets.h (see .example)"));
+    return;
+  }
+  if (telemetry.connected()) {
+    Serial.printf("Wi-Fi        : connected, IP %s, RSSI %ld dBm\n",
+                  telemetry.ip(), (long)telemetry.rssi());
+    Serial.printf("API          : http://%s/api/reading\n", telemetry.ip());
+    Serial.printf("mDNS         : http://%s.local/\n", WIFI_HOSTNAME);
+    Serial.printf("Discovery    : UDP port %u\n", (unsigned)WIFI_DISCOVERY_PORT);
+  } else {
+    Serial.println(F("Wi-Fi        : not connected (retrying in the background)"));
+  }
 }
 
 void handleSerialCommands() {
@@ -358,6 +447,7 @@ void handleSerialCommands() {
         break;
       case 'x': eraseCalibration(); break;
       case 'l': printGpioAssignment(); break;
+      case 'w': printNetworkStatus(); break;
       case '\r': case '\n': case ' ': break;
       default:
         Serial.printf("Unknown command '%c' - send 'h' for help.\n", command);
@@ -444,6 +534,7 @@ void serviceImu(uint32_t nowMs) {
   }
 
   const PostureResult result = posture.evaluate(imu.sample(), nowMs);
+  g_readingSequence++;
 
   const PostureEvent event = posture.consumeEvent();
   if (event == POSTURE_EVENT_SLOUCH_CONFIRMED) {
@@ -570,6 +661,12 @@ void setup() {
   powerButton.begin();
   displayBegin();
 
+  // The network is optional: without credentials the device works exactly as
+  // before and the app simply reports that it cannot reach the API.
+  const NetworkActions networkActions = {buildTelemetry, calibrateFromApp,
+                                         eraseCalibrationFromApp, testHapticsFromApp};
+  telemetry.begin(WIFI_SSID, WIFI_PASSWORD, WIFI_HOSTNAME, networkActions);
+
   if (!calibrationStore.begin("posture")) {
     Serial.println(F("[WARN] NVS unavailable - the baseline will not persist."));
   }
@@ -641,6 +738,7 @@ void loop() {
   handleButton(now);
   handleSerialCommands();
   haptics.update(now);
+  telemetry.update(now);
 
   if (!g_logicalPower) {
     // Logical power-off: sensing, display and alerts stop, the MCU keeps

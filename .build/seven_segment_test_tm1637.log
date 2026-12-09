@@ -1,93 +1,57 @@
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/lib/no-rtti\libc.a(lib_a-stdio.o):(.literal+0x1c): warning: _close_r is not implemented and will always fail
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/lib/no-rtti\libc.a(lib_a-makebuf.o):(.literal+0x0): warning: _fstat_r is not implemented and will always fail
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/lib/no-rtti\libc.a(lib_a-raise.o):(.literal+0x0): warning: _getpid_r is not implemented and will always fail
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/lib/no-rtti\libc.a(lib_a-raise.o):(.literal+0x4): warning: _kill_r is not implemented and will always fail
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/lib/no-rtti\libc.a(lib_a-stdio.o):(.literal+0xc): warning: _lseek_r is not implemented and will always fail
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/lib/no-rtti\libc.a(lib_a-stdio.o):(.literal+0x4): warning: _read_r is not implemented and will always fail
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/lib/no-rtti\libc.a(lib_a-syswrite.o):(.literal+0x4): warning: _write_r is not implemented and will always fail
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/lib/no-rtti\libc.a(lib_a-vfiprintf.o):(.literal+0x50): warning: pthread_setcancelstate is not implemented and will always fail
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/lib/no-rtti\libc.a(lib_a-snprintf.o):(.literal+0x4): warning: __getreent is not implemented and will always fail
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/lib/no-rtti/crt0.o:(.literal+0x0): undefined reference to `main'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._ZL7tmDelayv+0x0): undefined reference to `delayMicroseconds'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._ZL7tmStartv+0x0): undefined reference to `digitalWrite'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._ZL11tmWriteByteh$isra$0+0x0): undefined reference to `pinMode'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._ZL11tmWriteByteh$isra$0+0x4): undefined reference to `digitalRead'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._ZN5Print7printlnEPK19__FlashStringHelper$isra$0+0x0): undefined reference to `Print::println(char const*)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z17printModuleWiringv+0x4): undefined reference to `Serial0'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z17printModuleWiringv+0x10): undefined reference to `Print::printf(char const*, ...)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z9printHelpv+0x14): undefined reference to `Print::println()'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z5setupv+0x50): undefined reference to `HardwareSerial::begin(unsigned long, unsigned long, signed char, signed char, bool, unsigned long, unsigned char)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z5setupv+0x54): undefined reference to `delay'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z5setupv+0x58): undefined reference to `Print::print(char const*)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z5setupv+0x5c): undefined reference to `analogReadResolution'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z5setupv+0x60): undefined reference to `millis'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z4loopv+0x4c): undefined reference to `analogReadMilliVolts'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z4loopv+0x50): undefined reference to `HardwareSerial::available()'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:(.literal._Z4loopv+0x54): undefined reference to `HardwareSerial::read()'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `tmDelay()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:90: undefined reference to `delayMicroseconds'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `tmStart()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:93: undefined reference to `digitalWrite'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:94: undefined reference to `digitalWrite'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `tmStop()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:98: undefined reference to `digitalWrite'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:99: undefined reference to `digitalWrite'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:99: undefined reference to `digitalWrite'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o:c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:100: more undefined references to `digitalWrite' follow
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `_ZL11tmWriteByteh$isra$0':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:113: undefined reference to `pinMode'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:115: undefined reference to `digitalWrite'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:116: undefined reference to `digitalRead'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:118: undefined reference to `pinMode'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:119: undefined reference to `digitalWrite'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `Print::println(__FlashStringHelper const*)':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:120: undefined reference to `Print::println(char const*)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `displayBegin()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:129: undefined reference to `pinMode'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:130: undefined reference to `pinMode'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:131: undefined reference to `digitalWrite'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:132: undefined reference to `digitalWrite'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `printModuleWiring()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:153: undefined reference to `Print::printf(char const*, ...)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `printHelp()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:340: undefined reference to `Print::println()'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:345: undefined reference to `Print::println()'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `setup()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:369: undefined reference to `HardwareSerial::begin(unsigned long, unsigned long, signed char, signed char, bool, unsigned long, unsigned char)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:370: undefined reference to `delay'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `setup()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\common/serial_utils.h:27: undefined reference to `Print::println()'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `serialPrintBanner':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\common/serial_utils.h:28: undefined reference to `Print::print(char const*)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\common/serial_utils.h:30: undefined reference to `Print::print(char const*)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\common/serial_utils.h:32: undefined reference to `Print::print(char const*)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `Print::print(__FlashStringHelper const*)':
-C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/Print.h:81: undefined reference to `Print::println(char const*)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/Print.h:81: undefined reference to `Print::print(char const*)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `serialPrintBanner':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\common/serial_utils.h:34: undefined reference to `Print::print(char const*)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `Print::print(__FlashStringHelper const*)':
-C:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\cores\esp32/Print.h:81: undefined reference to `Print::print(char const*)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `serialPrintBanner':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\common/serial_utils.h:38: undefined reference to `analogReadResolution'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\common/serial_utils.h:39: undefined reference to `pinMode'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\common/serial_utils.h:39: undefined reference to `Print::println()'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `setup()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:377: undefined reference to `delay'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:382: undefined reference to `delay'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:387: undefined reference to `millis'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:387: undefined reference to `millis'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:391: undefined reference to `millis'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `loop()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:398: undefined reference to `analogReadMilliVolts'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `powerReadAdcMilliVolts':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\common/power_config.h:101: undefined reference to `delayMicroseconds'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: C:\Users\sajed\AppData\Local\Temp\cchVlHnZ.o: in function `loop()':
-c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:426: undefined reference to `Print::printf(char const*, ...)'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:426: undefined reference to `HardwareSerial::available()'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:444: undefined reference to `HardwareSerial::read()'
-c:/users/sajed/appdata/local/arduino15/packages/esp32/tools/esp-x32/2302/bin/../lib/gcc/xtensa-esp32-elf/12.2.0/../../../../xtensa-esp32-elf/bin/ld.exe: c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment/seven_segment_test.ino:463: undefined reference to `Print::printf(char const*, ...)'
-collect2.exe: error: ld returned 1 exit status
+C:\Users\sajed\Desktop\ALL PROJECTS\PROJECTS\posture-sense\.build\seven_segment_test_tm1637\seven_segment_test_tm1637.ino:1:25: error: token "=" is not valid in preprocessor expressions
+    1 | #define SEG_DISPLAY_TYPE=1
+      |                         ^
+c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment\seven_segment_test.ino:83:5: note: in expansion of macro 'SEG_DISPLAY_TYPE'
+   83 | #if SEG_DISPLAY_TYPE == SEG_TYPE_MAX7219
+      |     ^~~~~~~~~~~~~~~~
+C:\Users\sajed\Desktop\ALL PROJECTS\PROJECTS\posture-sense\.build\seven_segment_test_tm1637\seven_segment_test_tm1637.ino:1:25: error: token "=" is not valid in preprocessor expressions
+    1 | #define SEG_DISPLAY_TYPE=1
+      |                         ^
+c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment\seven_segment_test.ino:87:5: note: in expansion of macro 'SEG_DISPLAY_TYPE'
+   87 | #if SEG_DISPLAY_TYPE == SEG_TYPE_TM1637
+      |     ^~~~~~~~~~~~~~~~
+C:\Users\sajed\Desktop\ALL PROJECTS\PROJECTS\posture-sense\.build\seven_segment_test_tm1637\seven_segment_test_tm1637.ino:1:25: error: token "=" is not valid in preprocessor expressions
+    1 | #define SEG_DISPLAY_TYPE=1
+      |                         ^
+c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment\seven_segment_test.ino:158:7: note: in expansion of macro 'SEG_DISPLAY_TYPE'
+  158 | #elif SEG_DISPLAY_TYPE == SEG_TYPE_MAX7219
+      |       ^~~~~~~~~~~~~~~~
+C:\Users\sajed\Desktop\ALL PROJECTS\PROJECTS\posture-sense\.build\seven_segment_test_tm1637\seven_segment_test_tm1637.ino:1:25: error: token "=" is not valid in preprocessor expressions
+    1 | #define SEG_DISPLAY_TYPE=1
+      |                         ^
+c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment\seven_segment_test.ino:199:7: note: in expansion of macro 'SEG_DISPLAY_TYPE'
+  199 | #elif SEG_DISPLAY_TYPE == SEG_TYPE_BARE
+      |       ^~~~~~~~~~~~~~~~
+C:\Users\sajed\Desktop\ALL PROJECTS\PROJECTS\posture-sense\.build\seven_segment_test_tm1637\seven_segment_test_tm1637.ino:1:25: error: token "=" is not valid in preprocessor expressions
+    1 | #define SEG_DISPLAY_TYPE=1
+      |                         ^
+c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment\seven_segment_test.ino:357:5: note: in expansion of macro 'SEG_DISPLAY_TYPE'
+  357 | #if SEG_DISPLAY_TYPE == SEG_TYPE_TM1637
+      |     ^~~~~~~~~~~~~~~~
+C:\Users\sajed\Desktop\ALL PROJECTS\PROJECTS\posture-sense\.build\seven_segment_test_tm1637\seven_segment_test_tm1637.ino:1:25: error: token "=" is not valid in preprocessor expressions
+    1 | #define SEG_DISPLAY_TYPE=1
+      |                         ^
+c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment\seven_segment_test.ino:359:7: note: in expansion of macro 'SEG_DISPLAY_TYPE'
+  359 | #elif SEG_DISPLAY_TYPE == SEG_TYPE_MAX7219
+      |       ^~~~~~~~~~~~~~~~
+C:\Users\sajed\Desktop\ALL PROJECTS\PROJECTS\posture-sense\.build\seven_segment_test_tm1637\seven_segment_test_tm1637.ino:1:25: error: token "=" is not valid in preprocessor expressions
+    1 | #define SEG_DISPLAY_TYPE=1
+      |                         ^
+c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment\seven_segment_test.ino:361:7: note: in expansion of macro 'SEG_DISPLAY_TYPE'
+  361 | #elif SEG_DISPLAY_TYPE == SEG_TYPE_BARE
+      |       ^~~~~~~~~~~~~~~~
+C:\Users\sajed\Desktop\ALL PROJECTS\PROJECTS\posture-sense\.build\seven_segment_test_tm1637\seven_segment_test_tm1637.ino:1:25: error: token "=" is not valid in preprocessor expressions
+    1 | #define SEG_DISPLAY_TYPE=1
+      |                         ^
+c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment\seven_segment_test.ino:380:5: note: in expansion of macro 'SEG_DISPLAY_TYPE'
+  380 | #if SEG_DISPLAY_TYPE != SEG_TYPE_DEDICATED_METER
+      |     ^~~~~~~~~~~~~~~~
+C:\Users\sajed\Desktop\ALL PROJECTS\PROJECTS\posture-sense\.build\seven_segment_test_tm1637\seven_segment_test_tm1637.ino:1:25: error: token "=" is not valid in preprocessor expressions
+    1 | #define SEG_DISPLAY_TYPE=1
+      |                         ^
+c:\users\sajed\desktop\all projects\projects\posture-sense\src\esp\tests\05_seven_segment\seven_segment_test.ino:407:5: note: in expansion of macro 'SEG_DISPLAY_TYPE'
+  407 | #if SEG_DISPLAY_TYPE == SEG_TYPE_DEDICATED_METER
+      |     ^~~~~~~~~~~~~~~~
 
 [92mUsed library[0m [92mVersion[0m [90mPath[0m
 [93mSPI[0m          3.0.5   [90mC:\Users\sajed\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.0.5\libraries\SPI[0m

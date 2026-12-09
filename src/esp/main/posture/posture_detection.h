@@ -76,6 +76,21 @@ struct PostureResult {
   bool alertActive;            // motor should be buzzing for this event
 };
 
+/**
+ * Human/machine readable classification of one evaluation. The label is a
+ * stable identifier for the app; the detail is presentation text. Severity is
+ * 0 = good/neutral, 1 = watch, 2 = confirmed slouch, 3 = fault.
+ */
+struct PostureClassification {
+  const char* label;
+  const char* detail;
+  uint8_t severity;
+};
+
+/** Classifies every reading, including uncalibrated, fault and power-off states. */
+PostureClassification classifyPosture(const PostureResult& result, bool baselineValid,
+                                      bool imuConnected, bool powered);
+
 class PostureDetector {
  public:
   PostureDetector();

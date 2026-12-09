@@ -194,7 +194,8 @@ firmly against the body with a non-stretch strap.
 ## 5. Required Arduino libraries
 
 **None beyond the ESP32 Arduino core** (`Wire.h`, `SPI.h`, `Preferences.h`,
-`esp_system.h` are all part of it).
+`WiFi.h`, `WebServer.h`, `ESPmDNS.h`, `WiFiUdp.h`, `esp_system.h` are all part
+of it).
 
 This is a deliberate engineering choice:
 
@@ -271,9 +272,40 @@ units — no source changes required.
 | `d` | display test |
 | `x` | erase stored calibration |
 | `l` | print GPIO map |
+| `w` | Wi-Fi / app API status |
 
 Short press = posture feedback through the motor. Long press (2 s) = logical
 power off/on.
+
+### Companion app and Wi-Fi API
+
+The production firmware can join the same Wi-Fi router as the phone and serve
+the Flutter app in `app/`. No internet connection is used.
+
+1. Copy `common/network_secrets.example.h` to `common/network_secrets.h` and
+   fill in the router SSID/password. The real file is ignored by Git.
+2. Flash the firmware. The serial log prints the device IP and
+   `http://<ip>/api/reading`; `w` prints it again.
+3. Run the app (`cd app && flutter run`) and use **Scan for device**, or enter
+   the IP manually.
+
+API endpoints:
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/health` | identity, IP, RSSI, uptime |
+| GET | `/api/reading` | live angles, battery and classification |
+| POST | `/api/calibrate` | capture the neutral posture |
+| POST | `/api/calibration/erase` | delete the stored baseline |
+| POST | `/api/haptics/test` | fire one vibration |
+
+The device broadcasts a UDP discovery beacon on port `4210`. The phone must be
+on the same subnet; routers with AP/client isolation or a captive portal will
+block discovery and HTTP. The API is plain HTTP and unauthenticated by design —
+keep it on a trusted local network.
+
+Calibration runs the same blocking capture as serial `c` (3 s settle + 120
+samples), so the HTTP request takes about 5.5 s. The app uses a 30 s timeout.
 
 ---
 

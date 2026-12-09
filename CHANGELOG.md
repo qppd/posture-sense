@@ -24,6 +24,20 @@ Initial maintained baseline after a repository-wide audit and cleanup.
 - Test 02's saturation test no longer calls `abs()` on `INT16_MIN`.
 - The main sketch's `l` command comment now matches the implementation.
 
+### Added
+
+- Flutter companion app (`app/`) with live dashboard, per-reading
+  classification, calibration wizard, classification history and connection
+  settings.
+- ESP32 Wi-Fi station + HTTP JSON API (`/api/health`, `/api/reading`,
+  `/api/calibrate`, `/api/calibration/erase`, `/api/haptics/test`) and a UDP
+  discovery beacon on port 4210.
+- `classifyPosture()` produces stable labels (`upright`, `leaning_forward`,
+  `slouching_left`, `sensor_fault`, `uncalibrated`, `powered_off`, …) with a
+  severity for every reading.
+- `network_config.h` plus an ignored `network_secrets.example.h` template.
+- Serial command `w` prints the Wi-Fi/API status.
+
 ### Changed
 
 - Product name unified to **Posture Sense** in the serial banner and

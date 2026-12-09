@@ -8,6 +8,7 @@ blank lines.
 | File | Purpose |
 |---|---|
 | `README.md` | Project overview, features, hardware summary, quick start, documentation index |
+| `app/` | Flutter companion app (live dashboard, calibration, settings, discovery) |
 | `ARCHITECTURE.md` | Module responsibilities, data flow, state machine, scheduling |
 | `INSTALLATION.md` | Toolchain, build helper, upload and IDE procedures |
 | `DEVELOPMENT.md` | Coding conventions, extension rules, hardware-change checklist |
@@ -26,6 +27,8 @@ blank lines.
 | `config.h` | Product identity, serial rate, loop intervals, posture thresholds, haptic limits, button timing, debug flags |
 | `pin_config.h` | GPIO map for I2C, motor, ADC, button, LED and display options; compile-time conflict checks |
 | `power_config.h` | Divider math, ADC sampling helpers, discharge curve, battery thresholds |
+| `network_config.h` | Wi-Fi hostname, HTTP/discovery ports, retry/beacon intervals and credential include |
+| `network_secrets.example.h` | Template for the ignored local SSID/password header |
 | `serial_utils.h` | Banner, chip information, reset reason, separators and `logInfo`/`logWarn`/`logError` |
 
 ## Production firmware — `src/esp/main/`
@@ -46,6 +49,8 @@ blank lines.
 | `posture/posture_detection.cpp` | Deviation calculation, persistence, hysteresis, cooldown, alert events |
 | `utils/calibration.h` | NVS record, capture outcome and calibration API |
 | `utils/calibration.cpp` | NVS persistence, checksum, neutral capture, record apply/build |
+| `network/telemetry_server.h` | Telemetry snapshot, actions and Wi-Fi server interface |
+| `network/telemetry_server.cpp` | Wi-Fi station, HTTP JSON API, CORS, UDP discovery beacon |
 
 ## Bench tests — `src/esp/tests/`
 
@@ -71,6 +76,23 @@ blank lines.
 | File | Purpose |
 |---|---|
 | `src/esp/README.md` | Hardware table, power path, GPIO table, wiring diagrams, library policy, build/upload notes, posture limitations, validation checklist |
+
+## Companion app — `app/`
+
+| File | Purpose |
+|---|---|
+| `lib/main.dart` | App shell, Material theme and `AppScope` setup |
+| `lib/src/models/posture_reading.dart` | JSON model and classification history entry |
+| `lib/src/services/posture_api.dart` | `dart:io` HTTP client for the device API |
+| `lib/src/services/device_discovery.dart` | UDP beacon listener on port 4210 |
+| `lib/src/state/app_state.dart` | Polling, calibration actions, endpoint persistence |
+| `lib/src/state/app_scope.dart` | Inherited notifier for `AppState` |
+| `lib/src/screens/dashboard_page.dart` | Live classification, metrics and history |
+| `lib/src/screens/calibration_page.dart` | Neutral-posture capture and erase flow |
+| `lib/src/screens/settings_page.dart` | IP/port entry, discovery and troubleshooting |
+| `lib/src/widgets/app_widgets.dart` | Shared cards, metric tiles and sparkline |
+| `test/posture_reading_test.dart` | Model/parsing tests |
+| `README.md` | App setup, API contract and troubleshooting |
 
 ## Build tooling
 

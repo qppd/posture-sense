@@ -114,6 +114,35 @@ These are the checks that matter for the assembled device.
    indicates a wiring or driver fault.
 3. For a dedicated meter (type A), no GPIO may be connected to it.
 
+## Companion app and Wi-Fi API
+
+Software checks:
+
+```bash
+cd app
+flutter analyze
+flutter test
+flutter build apk --debug
+```
+
+Local-network checks with the real device (not performed here):
+
+1. Flash the firmware with `network_secrets.h` filled in. The serial log must
+   show an IP address and `API ready`.
+2. From a phone on the same SSID, `GET http://<ip>/api/health` must return JSON.
+3. The app's **Scan for device** must find the UDP beacon within 6 seconds.
+4. `GET /api/reading` must expose `posture.label` and `severity`; confirm that
+   leaning forward labels `leaning_forward` and holding it labels
+   `slouching_forward`.
+5. **Calibrate** must take about 5.5 s, return a baseline, and the next reading
+   must classify as `upright`.
+6. Erase must return the device to `uncalibrated`/`NEEDS_CALIBRATION`.
+7. Confirm the API still answers while logical power is off (long press).
+
+Router requirements: both devices on the same SSID/subnet, no client isolation,
+and no captive portal. The API is plain HTTP and has no authentication; do not
+expose it outside the trusted local network.
+
 ## Regression checks after a code change
 
 - `CLEAN=1 bash src/esp/tools/build_all.sh` is green.

@@ -28,7 +28,8 @@ src/esp/
 │   ├── power/battery_monitor.{h,cpp}
 │   ├── controls/power_button.{h,cpp}
 │   ├── posture/posture_detection.{h,cpp}
-│   └── utils/calibration.{h,cpp}
+│   ├── utils/calibration.{h,cpp}
+│   └── network/telemetry_server.{h,cpp}
 ├── tests/                  01–07 independent bench sketches
 └── tools/build_all.sh      compile helper
 ```
@@ -126,6 +127,34 @@ Debounces GPIO27 and emits one event per call: `SHORT_PRESS`, `LONG_PRESS` or
 release does not produce a short press. The button cannot disconnect the
 battery; power-off is a logical state.
 
+### `TelemetryServer` (`main/network`)
+
+Connects the ESP32 to the same Wi-Fi router as the phone (station mode) and
+serves the companion app. It is optional: with no credentials the device runs
+exactly as before. It provides:
+
+- `GET /api/health` — identity, IP, RSSI and uptime;
+- `GET /api/reading` — the latest `PostureResult`, battery state and
+  `classifyPosture()` label/severity;
+- `POST /api/calibrate` — calls the same blocking neutral-capture routine as
+  serial `c`;
+- `POST /api/calibration/erase` and `POST /api/haptics/test`;
+- a UDP beacon every two seconds on port `4210`, used by the app for discovery.
+
+The HTTP handlers execute in `loop()`. A calibration request blocks the loop for
+about 5.5 s by design; polling resumes afterwards. Plain HTTP is used because
+the device has no certificate infrastructure and the traffic never leaves the
+local network.
+
+### Companion app (`app/`)
+
+The Flutter app is a separate client. It polls `/api/reading` every 600 ms,
+keeps an in-memory classification history, renders the latest label and
+deviation, and calls the calibration endpoints. It uses `dart:io` for HTTP and
+UDP and `shared_preferences` only for the last device address. It does not
+contain posture logic: the device is the single source of truth for
+classification.
+
 ### `CalibrationStore` (`main/utils`)
 
 Persists the user baseline and gyro bias in NVS under the `posture` namespace.
@@ -173,9 +202,12 @@ All periodic work is scheduled in `loop()`:
 | Status LED | 500 ms | `STATUS_LED_INTERVAL_MS` |
 | Serial report | 250 ms | `SERIAL_REPORT_INTERVAL_MS` |
 | Diagnostics line | 5000 ms | `APP_DIAGNOSTIC_INTERVAL_MS` |
+| HTTP client service | every pass | WebServer has no interval |
+| UDP discovery beacon | 2000 ms | `WIFI_BEACON_INTERVAL_MS` |
 
-`haptics.update()` runs every pass, including while logical power is off, so a
-running pattern can finish cleanly.
+`haptics.update()` and the network service run every pass, including while
+logical power is off, so a running pattern can finish cleanly and the app can
+still read the power-off state.
 
 ## Display variants
 
