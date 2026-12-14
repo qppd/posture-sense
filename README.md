@@ -63,4 +63,4 @@ posture-sense/
 
 ## License
 
-Add an MIT or Apache 2.0 license before distribution.
+Released under the [MIT License](LICENSE).
